@@ -380,16 +380,14 @@ function prepareModel(gltf) {
       node.castShadow = true;
       node.receiveShadow = true;
       if (node.material) {
-  const makeBasic = (mat) => new THREE.MeshBasicMaterial({
-    color: mat.color ? mat.color.clone() : 0xffffff,
-    map: mat.map || null,
-    vertexColors: mat.vertexColors,
-    side: THREE.DoubleSide
-  });
+  const materials = Array.isArray(node.material)
+    ? node.material
+    : [node.material];
 
-  node.material = Array.isArray(node.material)
-    ? node.material.map(makeBasic)
-    : makeBasic(node.material);
+  materials.forEach((mat) => {
+    mat.side = THREE.DoubleSide;
+    mat.needsUpdate = true;
+  });
       }
     }
   });
