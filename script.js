@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 /*
@@ -385,8 +385,17 @@ function prepareModel(gltf) {
     }
   });
 
-  fixedAssembly = findNamed(caliperRoot, ["Part 1", "Part1"]);
-  slidingAssembly = findNamed(caliperRoot, ["Part 2", "Part2"]);
+  fixedAssembly = findNamed(caliperRoot, [
+  "occurrence of Part 1",
+  "Part 1",
+  "Part1"
+]);
+
+slidingAssembly = findNamed(caliperRoot, [
+  "occurrence of Part 2",
+  "Part 2",
+  "Part2"
+]);
 
   // Fallback for exports where the two part labels are nested differently.
   if (!fixedAssembly || !slidingAssembly) {
@@ -418,6 +427,15 @@ setZeroError(0);
 updateMeasurement();
 
 const loader = new GLTFLoader();
+
+const dracoLoader = new DRACOLoader();
+
+dracoLoader.setDecoderPath(
+  "https://www.gstatic.com/draco/versioned/decoders/1.5.7/"
+);
+
+loader.setDRACOLoader(dracoLoader);
+
 loader.load(
   MODEL_URL,
   prepareModel,
