@@ -47,14 +47,14 @@ const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 pmrem.dispose();
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x454b55, 1.65));
+scene.add(new THREE.HemisphereLight(0xffffff, 0x454b55, 0.65));
 
-const keyLight = new THREE.DirectionalLight(0xffffff, 2.3);
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
 keyLight.position.set(-0.2, 0.35, 0.5);
 keyLight.castShadow = true;
 scene.add(keyLight);
 
-const fillLight = new THREE.DirectionalLight(0xdce8ff, 1.0);
+const fillLight = new THREE.DirectionalLight(0xdce8ff, 0.25);
 fillLight.position.set(0.35, -0.2, -0.35);
 scene.add(fillLight);
 
